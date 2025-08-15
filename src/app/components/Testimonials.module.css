@@ -1,0 +1,368 @@
+.testimonialsSection {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonialsSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  font-family: var(--font-montserrat);
+}
+
+.highlight {
+  background: linear-gradient(135deg, #0ea5e9, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-family: var(--font-mulish);
+}
+
+.testimonialsContainer {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.testimonialCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 50px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* University Tier Styling */
+.testimonialCard.tier-top {
+  border-color: rgba(255, 215, 0, 0.3);
+  box-shadow: 0 25px 50px rgba(255, 215, 0, 0.1);
+}
+
+.testimonialCard.tier-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+}
+
+.testimonialCard.tier-mid {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(59, 130, 246, 0.1);
+}
+
+.testimonialCard.tier-mid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+}
+
+.testimonialCard.tier-specialized {
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(139, 92, 246, 0.1);
+}
+
+.testimonialCard.tier-specialized::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa, #8b5cf6);
+}
+
+.quoteIcon {
+  font-size: 4rem;
+  color: #0ea5e9;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.quote {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  margin-bottom: 40px;
+  font-style: italic;
+  font-family: var(--font-mulish);
+  position: relative;
+}
+
+.studentInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.studentDetails {
+  text-align: left;
+  flex: 1;
+}
+
+.studentName {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+  font-family: var(--font-montserrat);
+}
+
+.studentCountry {
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mulish);
+}
+
+.studentUniversity {
+  color: #0ea5e9;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-family: var(--font-montserrat);
+}
+
+.studentProgram {
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-family: var(--font-mulish);
+}
+
+.universityTierInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tierIcon {
+  color: #0ea5e9;
+  display: flex;
+  align-items: center;
+}
+
+.tierLabel {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: var(--font-mulish);
+}
+
+.scholarship {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mulish);
+}
+
+.rating {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.star {
+  font-size: 1.2rem;
+  color: #fbbf24;
+}
+
+.navigationDots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
+}
+
+.dot.active {
+  background: #0ea5e9;
+  transform: scale(1.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(14, 165, 233, 0);
+  }
+}
+
+.ctaContainer {
+  text-align: center;
+}
+
+.buttonText {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .testimonialsSection {
+    padding: 80px 0;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+  }
+
+  .testimonialCard {
+    padding: 40px 25px;
+    margin: 0 10px;
+  }
+
+  .quote {
+    font-size: 1.1rem;
+  }
+
+  .studentInfo {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .studentDetails {
+    text-align: center;
+  }
+
+  .studentName {
+    font-size: 1.2rem;
+  }
+
+  .studentUniversity {
+    font-size: 1rem;
+  }
+
+  .navigationDots {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .testimonialCard {
+    padding: 30px 20px;
+    margin: 0 5px;
+  }
+
+  .quote {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .quoteIcon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .studentName {
+    font-size: 1.1rem;
+  }
+
+  .studentUniversity {
+    font-size: 0.9rem;
+  }
+
+  .studentProgram {
+    font-size: 0.85rem;
+  }
+
+  .tierLabel {
+    font-size: 0.8rem;
+  }
+
+  .scholarship {
+    font-size: 0.8rem;
+  }
+
+  .navigationDots {
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}

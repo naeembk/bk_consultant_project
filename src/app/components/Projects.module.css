@@ -1,0 +1,582 @@
+/* Projects Section Styles */
+.projectsSection {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.projectsSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  font-family: var(--font-montserrat);
+}
+
+.highlight {
+  background: linear-gradient(135deg, #0ea5e9, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+  transform: scaleX(0);
+  animation: highlightGrow 2s ease-out 0.5s forwards;
+}
+
+@keyframes highlightGrow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-family: var(--font-mulish);
+}
+
+/* Tab Navigation Styles */
+.tabContainer {
+  margin-bottom: 60px;
+}
+
+.tabNavigation {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tabButton {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 15px 30px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-mulish);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes tabSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.tabButton:hover::before {
+  left: 100%;
+}
+
+.tabButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(14, 165, 233, 0.3);
+  transform: translateY(-2px);
+}
+
+.tabButton.active {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0ea5e9;
+  color: #ffffff;
+}
+
+.tabButton.active .tabIndicator {
+  transform: scaleX(1);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  color: #0ea5e9;
+}
+
+.tabText {
+  position: relative;
+  z-index: 1;
+}
+
+.tabIndicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+/* Projects Grid Styles */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.projectCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.projectCard.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes smoothFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.projectCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0ea5e9, #3b82f6, #8b5cf6);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.projectCard:hover::before {
+  transform: scaleX(1);
+}
+
+.projectCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 35px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* University Tier Styling */
+.projectCard.tier-top {
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.projectCard.tier-top::before {
+  background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+}
+
+.projectCard.tier-mid {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.projectCard.tier-mid::before {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+}
+
+.projectCard.tier-specialized {
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.projectCard.tier-specialized::before {
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa, #8b5cf6);
+}
+
+/* Project Image Styles */
+.projectImage {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.1),
+    rgba(59, 130, 246, 0.1)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.05),
+    rgba(59, 130, 246, 0.05)
+  );
+}
+
+.imagePlaceholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+  border-radius: 20px 20px 0 0;
+}
+
+.imagePlaceholder:hover img {
+  transform: scale(1.05);
+}
+
+.imageIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: 50%;
+  color: #0ea5e9;
+  border: 2px solid rgba(14, 165, 233, 0.3);
+}
+
+.projectOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.projectOverlay.visible {
+  opacity: 1;
+}
+
+.projectLinks {
+  display: flex;
+  gap: 15px;
+}
+
+.projectLink {
+  background: rgba(14, 165, 233, 0.9);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.projectLink:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+.projectLink:hover {
+  background: rgba(14, 165, 233, 0.3);
+  border-color: rgba(14, 165, 233, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Project Content Styles */
+.projectContent {
+  padding: 30px;
+}
+
+.projectTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-family: var(--font-montserrat);
+}
+
+.projectDescription {
+  margin-bottom: 20px;
+}
+
+.descriptionLine {
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-family: var(--font-mulish);
+}
+
+.projectTechnologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.technologyTag {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0ea5e9;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  font-family: var(--font-mulish);
+}
+
+.technologyTag:hover {
+  background: rgba(14, 165, 233, 0.25);
+  border-color: rgba(14, 165, 233, 0.5);
+  transform: translateY(-1px);
+}
+
+/* CTA Container */
+.ctaContainer {
+  text-align: center;
+}
+
+.buttonText {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Video Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modalContent {
+  background: #1e293b;
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.modalClose {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.modalClose:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.videoFrame {
+  width: 100%;
+  height: 70vh;
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .projectsSection {
+    padding: 80px 0;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+  }
+
+  .tabNavigation {
+    gap: 15px;
+  }
+
+  .tabButton {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .projectCard {
+    margin: 0 10px;
+  }
+
+  .projectContent {
+    padding: 25px 20px;
+  }
+
+  .projectTitle {
+    font-size: 1.3rem;
+  }
+
+  .descriptionLine {
+    font-size: 0.9rem;
+  }
+
+  .technologyTag {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .tabNavigation {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tabButton {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .projectCard {
+    margin: 0 5px;
+  }
+
+  .projectContent {
+    padding: 20px 15px;
+  }
+
+  .projectTitle {
+    font-size: 1.2rem;
+  }
+
+  .descriptionLine {
+    font-size: 0.85rem;
+  }
+
+  .technologyTag {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  .tierBadge {
+    font-size: 0.7rem;
+    padding: 6px 10px;
+  }
+}
+
+/* Focus states for accessibility */
+.tabButton:focus {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+.projectLink:focus {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .projectsSection,
+  .header,
+  .tabContainer,
+  .projectsGrid,
+  .ctaContainer,
+  .projectCard,
+  .tabButton {
+    animation: none;
+    transition: none;
+  }
+
+  .highlight {
+    animation: none;
+  }
+}
