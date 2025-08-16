@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
     Mail,
     Phone,
@@ -68,23 +69,51 @@ const Contact: React.FC = () => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // Simulate form submission
-        setTimeout(() => {
-            setSubmitStatus('success');
-            setIsSubmitting(false);
-            setFormData({
-                name: '',
-                email: '',
-                phone: '',
-                country: '',
-                targetCountry: '',
-                program: '',
-                message: ''
-            });
+        try {
+            // EmailJS configuration
+            const templateParams = {
+                title: 'New Consultation Request',
+                from_name: formData.name,
+                from_email: formData.email,
+                from_phone: formData.phone,
+                from_country: formData.country,
+                target_country: formData.targetCountry,
+                program_type: formData.program,
+                message: formData.message,
+                time: new Date().toLocaleString(),
+                to_email: 'bk.consultant.eu@gmail.com'
+            };
 
+            // Send email using EmailJS
+            const result = await emailjs.send(
+                'service_e5y8m8v', // You'll need to replace this with your actual EmailJS service ID
+                'template_kmnzeg8', // You'll need to replace this with your actual EmailJS template ID
+                templateParams,
+                'eOnBj6LKhxgWCDKZe' // You'll need to replace this with your actual EmailJS public key
+            );
+
+            if (result.status === 200) {
+                setSubmitStatus('success');
+                setFormData({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    country: '',
+                    targetCountry: '',
+                    program: '',
+                    message: ''
+                });
+            } else {
+                setSubmitStatus('error');
+            }
+        } catch (error) {
+            console.error('Email sending failed:', error);
+            setSubmitStatus('error');
+        } finally {
+            setIsSubmitting(false);
             // Reset status after 3 seconds
             setTimeout(() => setSubmitStatus('idle'), 3000);
-        }, 1500);
+        }
     };
 
     const containerVariants = {
@@ -171,7 +200,17 @@ const Contact: React.FC = () => {
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                             >
-                                ✅ Thank you! We will get back to you within 24 hours.
+                                ✅ Thank you! Your consultation request has been sent. We will get back to you within 24 hours.
+                            </motion.div>
+                        )}
+
+                        {submitStatus === 'error' && (
+                            <motion.div
+                                className={styles.errorMessage}
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            >
+                                ❌ There was an error sending your request. Please try again or contact us directly.
                             </motion.div>
                         )}
 
@@ -310,8 +349,8 @@ const Contact: React.FC = () => {
                                 </div>
                                 <div className={styles.infoContent}>
                                     <h4>Email</h4>
-                                    <p>info@bkconsultant.com</p>
-                                    <p>support@bkconsultant.com</p>
+                                    <p>bk.consultant.eu@gmail.com</p>
+                                    <p>bk.consultant.eu@gmail.com</p>
                                 </div>
                             </div>
 
@@ -321,8 +360,8 @@ const Contact: React.FC = () => {
                                 </div>
                                 <div className={styles.infoContent}>
                                     <h4>Phone</h4>
-                                    <p>+1 (555) 123-4567</p>
-                                    <p>+44 (0) 20 1234 5678</p>
+                                    <p>+33758845744</p>
+                                    <p>+923331696298</p>
                                 </div>
                             </div>
 
@@ -343,8 +382,8 @@ const Contact: React.FC = () => {
                                 </div>
                                 <div className={styles.infoContent}>
                                     <h4>WhatsApp</h4>
-                                    <p>+1 (555) 123-4567</p>
-                                    <p>Available 24/7 for urgent queries</p>
+                                    <p>+33758845744</p>
+                                    <p>+923331696298</p>
                                 </div>
                             </div>
                         </div>
@@ -352,13 +391,13 @@ const Contact: React.FC = () => {
                         <div className={styles.socialLinks}>
                             <h4>Follow Us</h4>
                             <div className={styles.socialIcons}>
-                                <a href="#" className={styles.socialIcon} aria-label="Facebook">
+                                <a href="https://www.facebook.com/profile.php?id=61579183333859" className={styles.socialIcon} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                                     <Facebook size={24} />
                                 </a>
                                 <a href="#" className={styles.socialIcon} aria-label="Twitter">
                                     <Twitter size={24} />
                                 </a>
-                                <a href="#" className={styles.socialIcon} aria-label="LinkedIn">
+                                <a href="https://www.linkedin.com/in/naeem-ullah-un/" className={styles.socialIcon} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                                     <Linkedin size={24} />
                                 </a>
                                 <a href="#" className={styles.socialIcon} aria-label="Instagram">

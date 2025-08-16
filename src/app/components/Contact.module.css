@@ -92,6 +92,18 @@
   font-family: var(--font-mulish);
 }
 
+.errorMessage {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 500;
+  font-family: var(--font-mulish);
+}
+
 .contactForm {
   display: flex;
   flex-direction: column;

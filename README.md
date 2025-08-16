@@ -9,7 +9,7 @@ A modern, high-performance website for BK Consultant, specializing in internatio
 - **University Guidance**: Strategic guidance for university selection across all tiers
 - **Application Support**: Comprehensive assistance with essays, CVs, and portfolios
 - **Visa & Immigration**: Complete support for visa applications and post-arrival guidance
-- **Success Stories**: Real student testimonials from diverse university tiers
+
 - **Free Consultation**: Easy-to-use contact form for consultation requests
 
 ### University Tier Diversity
@@ -61,8 +61,8 @@ bk_consulatant_project/
 │       │   ├── Hero.tsx              # Landing section with animations
 │       │   ├── Navbar.tsx            # Navigation with smooth scrolling
 │       │   ├── Services.tsx          # Service categories with tabs
-│       │   ├── Projects.tsx          # Success stories with filtering
-│       │   ├── Testimonials.tsx      # Student testimonials carousel
+│       │   ├── Projects.tsx          # Removed - Success stories section
+│       │   ├── Testimonials.tsx      # Removed - Student testimonials section
 │       │   └── Contact.tsx           # Contact form and information
 │       ├── layout.tsx                # Root layout with metadata
 │       ├── page.tsx                  # Main page component
@@ -128,29 +128,9 @@ bk_consulatant_project/
 - **Graduate**: Master's and PhD candidates
 - **Specialized Programs**: Arts, music, culinary, and design students
 
-## 🌟 Success Stories
 
-### Top-Ranked Universities
 
-- Harvard University (Computer Science)
-- Oxford University (Engineering)
-- Stanford University (Data Science)
-- MIT (Engineering)
-- Cambridge University (Economics PhD)
 
-### Mid-Tier Universities
-
-- Boston University (Business Administration)
-- University of Manchester (Chemistry)
-- Georgia Tech (Mechanical Engineering)
-- University of Edinburgh (Psychology)
-
-### Specialized Institutions
-
-- Parsons School of Design (Fashion Design)
-- Culinary Institute of America (Culinary Arts)
-- Berklee College of Music (Music Production)
-- NYU Tisch School of the Arts (Film Studies)
 
 ## 📞 Contact Information
 
@@ -310,7 +290,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Next.js Team**: For the amazing framework
 - **Framer Motion**: For smooth animations
 - **Lucide Team**: For beautiful icons
-- **Student Community**: For inspiring success stories
+- **Student Community**: For inspiring testimonials and guidance
 
 ## 📊 Performance Metrics
 

@@ -364,7 +364,7 @@ const Testimonials: React.FC = () => {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <span className={styles.buttonText}>JOIN OUR SUCCESS STORIES</span>
+                        <span className={styles.buttonText}>GET IN TOUCH WITH US</span>
                     </motion.a>
                 </motion.div>
             </div>
