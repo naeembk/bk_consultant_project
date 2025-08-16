@@ -8,7 +8,7 @@ import {
     MapPin,
     Award,
     Building2,
-    Users
+    
 } from 'lucide-react';
 import styles from './Testimonials.module.css';
 

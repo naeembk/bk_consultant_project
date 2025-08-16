@@ -171,7 +171,7 @@ const Contact: React.FC = () => {
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                             >
-                                ✅ Thank you! We'll get back to you within 24 hours.
+                                ✅ Thank you! We will get back to you within 24 hours.
                             </motion.div>
                         )}
 
@@ -260,8 +260,8 @@ const Contact: React.FC = () => {
                                         onChange={handleInputChange}
                                     >
                                         <option value="">Select program type</option>
-                                        <option value="bachelors">Bachelor's Degree</option>
-                                        <option value="masters">Master's Degree</option>
+                                        <option value="bachelors">Bachelors Degree</option>
+                                        <option value="masters">Masters Degree</option>
                                         <option value="phd">PhD/Doctorate</option>
                                         <option value="diploma">Diploma/Certificate</option>
                                         <option value="exchange">Exchange Program</option>

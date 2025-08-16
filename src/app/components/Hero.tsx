@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './Hero.module.css';
 
@@ -17,18 +17,6 @@ interface Particle {
     pulseSpeed: number;
 }
 
-interface Snowflake {
-    x: number;
-    y: number;
-    vx: number;
-    vy: number;
-    size: number;
-    rotation: number;
-    rotationSpeed: number;
-    opacity: number;
-    pulse: number;
-    pulseSpeed: number;
-}
 
 const Hero: React.FC = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -101,138 +89,9 @@ const Hero: React.FC = () => {
         // Increase particle count and add variety
         const particles = Array.from({ length: 200 }, createParticle);
 
-        // Create giant snowflake
-        const createSnowflake = (): Snowflake => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            size: Math.min(canvas.width, canvas.height) * 0.15, // Responsive size
-            rotation: Math.random() * Math.PI * 2,
-            rotationSpeed: (Math.random() - 0.5) * 0.02,
-            opacity: 0.3,
-            pulse: Math.random() * Math.PI * 2,
-            pulseSpeed: Math.random() * 0.01 + 0.005,
-        });
+      
 
-        const snowflake = createSnowflake();
-
-        // Draw snowflake function
-        const drawSnowflake = (s: Snowflake) => {
-            ctx.save();
-
-            // Update rotation and pulse
-            s.rotation += s.rotationSpeed;
-            s.pulse += s.pulseSpeed;
-
-            // Pulse effect for opacity
-            const pulseOpacity = s.opacity * (0.7 + Math.sin(s.pulse) * 0.3);
-            ctx.globalAlpha = pulseOpacity;
-
-            ctx.translate(s.x, s.y);
-            ctx.rotate(s.rotation);
-
-            // Draw snowflake
-            const size = s.size * (0.8 + Math.sin(s.pulse) * 0.2);
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-            ctx.lineWidth = 2;
-
-            // Draw 6 main branches
-            for (let i = 0; i < 6; i++) {
-                const angle = (i * Math.PI) / 3;
-
-                // Main branch
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
-                ctx.stroke();
-
-                // Side branches on each main branch
-                const branchLength = size * 0.4;
-                const sideAngle1 = angle + Math.PI / 6;
-                const sideAngle2 = angle - Math.PI / 6;
-
-                // First side branch
-                ctx.beginPath();
-                ctx.moveTo(Math.cos(angle) * size * 0.3, Math.sin(angle) * size * 0.3);
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle1) * branchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle1) * branchLength
-                );
-                ctx.stroke();
-
-                // Second side branch
-                ctx.beginPath();
-                ctx.moveTo(Math.cos(angle) * size * 0.3, Math.sin(angle) * size * 0.3);
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle2) * branchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle2) * branchLength
-                );
-                ctx.stroke();
-
-                // Small decorative branches
-                const smallBranchLength = size * 0.2;
-                const smallAngle1 = sideAngle1 + Math.PI / 8;
-                const smallAngle2 = sideAngle1 - Math.PI / 8;
-                const smallAngle3 = sideAngle2 + Math.PI / 8;
-                const smallAngle4 = sideAngle2 - Math.PI / 8;
-
-                // Small branches on first side branch
-                ctx.beginPath();
-                ctx.moveTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle1) * branchLength * 0.5,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle1) * branchLength * 0.5
-                );
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle1) * branchLength * 0.5 + Math.cos(smallAngle1) * smallBranchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle1) * branchLength * 0.5 + Math.sin(smallAngle1) * smallBranchLength
-                );
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle1) * branchLength * 0.5,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle1) * branchLength * 0.5
-                );
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle1) * branchLength * 0.5 + Math.cos(smallAngle2) * smallBranchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle1) * branchLength * 0.5 + Math.sin(smallAngle2) * smallBranchLength
-                );
-                ctx.stroke();
-
-                // Small branches on second side branch
-                ctx.beginPath();
-                ctx.moveTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle2) * branchLength * 0.5,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle2) * branchLength * 0.5
-                );
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle2) * branchLength * 0.5 + Math.cos(smallAngle3) * smallBranchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle2) * branchLength * 0.5 + Math.sin(smallAngle3) * smallBranchLength
-                );
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle2) * branchLength * 0.5,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle2) * branchLength * 0.5
-                );
-                ctx.lineTo(
-                    Math.cos(angle) * size * 0.3 + Math.cos(sideAngle2) * branchLength * 0.5 + Math.cos(smallAngle4) * smallBranchLength,
-                    Math.sin(angle) * size * 0.3 + Math.sin(sideAngle2) * branchLength * 0.5 + Math.sin(smallAngle4) * smallBranchLength
-                );
-                ctx.stroke();
-            }
-
-            // Draw center circle
-            ctx.beginPath();
-            ctx.arc(0, 0, size * 0.1, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-            ctx.fill();
-
-            ctx.restore();
-        };
+       
 
         // Draw different particle types
         const drawParticle = (p: Particle) => {
@@ -399,7 +258,7 @@ const Hero: React.FC = () => {
 
                     <p className={styles.description}>
                         Expert guidance for students pursuing higher education in the USA and Europe.
-                        From university selection to visa applications, we're here to make your dreams a reality.
+                        From university selection to visa applications, we are here to make your dreams a reality.
                     </p>
 
                     <div className={styles.buttonContainer}>

@@ -224,9 +224,9 @@ const Services: React.FC = () => {
                         <span className={styles.highlight}>Services</span> We Can Help You With!
                     </h2>
                     <p className={styles.description}>
-                        At BK Consultant, we're your trusted partner in international education. With years of experience
+                        At BK Consultant, we are your trusted partner in international education. With years of experience
                         in student consulting, we specialize in guiding students through the complex process of studying
-                        abroad in the USA and Europe. From university selection to visa applications, we're here every step of the way.
+                        abroad in the USA and Europe. From university selection to visa applications, we are here every step of the way.
                     </p>
                 </motion.div>
 
@@ -236,7 +236,7 @@ const Services: React.FC = () => {
                     variants={itemVariants}
                 >
                     <div className={styles.tabNavigation}>
-                        {serviceCategories.map((category, index) => (
+                        {serviceCategories.map((category) => (
                             <motion.button
                                 key={category.id}
                                 className={`${styles.tabButton} ${activeTab === category.id ? styles.active : ''}`}
